@@ -1,4 +1,4 @@
-From a05c143b09e0b843c436b7c2ea5a668e69383afc Mon Sep 17 00:00:00 2001
+From e64f9b423fd7a9fb19fce4b7ccd70d13f3c09bfc Mon Sep 17 00:00:00 2001
 From: "re:fi.64" <hello@refi64.dev>
 Date: Sun, 4 Oct 2026 19:16:41 -0500
 Subject: [PATCH 2/3] rust: Target aarch64
@@ -38,10 +38,10 @@ index 48c15316300..6989f6d25c1 100755
  
      if os.path.exists(ncursesw_dir):
 diff --git a/tools/rust/build_rust.py b/tools/rust/build_rust.py
-index 2e1807db003..04441817da6 100755
+index 27d0569be1d..0af836a078d 100755
 --- a/tools/rust/build_rust.py
 +++ b/tools/rust/build_rust.py
-@@ -188,8 +188,8 @@ RUST_BETA_SYSROOT_DIR = os.path.join(
+@@ -189,8 +189,8 @@ RUST_BETA_SYSROOT_DIR = os.path.join(
  # - A version tag looks like: `version:2@1.1.1j.chromium.2` and we
  #   store the part after the `2@` here.
  CIPD_DOWNLOAD_URL = 'https://chrome-infra-packages.appspot.com/dl'
@@ -52,7 +52,7 @@ index 2e1807db003..04441817da6 100755
  OPENSSL_CIPD_MAC_AMD_PATH = 'infra/3pp/static_libs/openssl/mac-amd64'
  OPENSSL_CIPD_MAC_AMD_VERSION = '1.1.1j.chromium.2'
  OPENSSL_CIPD_MAC_ARM_PATH = 'infra/3pp/static_libs/openssl/mac-arm64'
-@@ -251,8 +251,8 @@ def AddOpenSSLToEnv():
+@@ -252,8 +252,8 @@ def AddOpenSSLToEnv():
          )
      else:
          ssl_url = (
@@ -63,7 +63,7 @@ index 2e1807db003..04441817da6 100755
          )
  
      if os.path.exists(ssl_dir):
-@@ -650,7 +650,7 @@ def RustTargetTriple():
+@@ -654,7 +654,7 @@ def RustTargetTriple():
      elif sys.platform == 'win32':
          return 'x86_64-pc-windows-msvc'
      else:
@@ -72,7 +72,7 @@ index 2e1807db003..04441817da6 100755
  
  
  @functools.cache
-@@ -966,7 +966,7 @@ def main():
+@@ -1000,7 +1000,7 @@ def main():
          # Fetch sysroot we build rustc against. This ensures a minimum supported
          # host (not Chromium target). Since the rustc linux package is for
          # x86_64 only, that is the sole needed sysroot.
